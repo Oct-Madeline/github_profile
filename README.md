@@ -26,11 +26,11 @@
   <img src="./assets/gemini-pet.svg" alt="极其猫 电子宠物预览" width="90%" />
 </div>
 
-### 2. Obsidian 黑曜石紫 3D 立体动态贡献图（`profile-3d-contrib/`）
-> 由 GitHub Actions 每日自动生成，带 3D 生长动画、五维贡献雷达图与语言占比环。
+### 2. Obsidian 黑曜石紫 3D 立体动态贡献图（示例预览）
+> 实际使用模板部署到你的主页后，将由 `.github/workflows/profile-3d-contrib.yml` 每日自动拉取你的真实贡献数据生成，带 3D 生长动画、五维贡献雷达图与多语言占比环。
 
 <div align="center">
-  <img src="./profile-3d-contrib/profile-obsidian-purple-animate.svg" alt="Obsidian Purple 3D Contribution Graph" width="92%" />
+  <img src="./assets/demo-3d-contrib-obsidian-purple.svg" alt="Obsidian Purple 3D Contribution Graph Demo" width="94%" />
 </div>
 
 ---
@@ -46,7 +46,8 @@ github_profile/
 ├── scripts/
 │   └── generate_pet.py                        # 零依赖 Python 宠物 SVG 生成器
 ├── assets/
-│   └── gemini-pet.svg                         # 自动生成的电子宠物 SVG
+│   ├── gemini-pet.svg                         # 自动生成的电子宠物 SVG
+│   └── demo-3d-contrib-obsidian-purple.svg    # 模板首页展示用 3D 贡献图饱满示例
 ├── profile-3d-contrib/
 │   └── profile-obsidian-purple-animate.svg    # 自动生成的 3D 贡献图
 └── .github/
