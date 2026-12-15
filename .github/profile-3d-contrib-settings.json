@@ -1,0 +1,17 @@
+{
+  "type": "normal",
+  "fileName": "profile-obsidian-purple-animate.svg",
+  "backgroundColor": "#0e0c15",
+  "foregroundColor": "#d4d0e6",
+  "strongColor": "#c084fc",
+  "weakColor": "#8f88a8",
+  "radarColor": "#a855f7",
+  "growingAnimation": true,
+  "contribColors": [
+    "#1e1b2e",
+    "#3b1d6e",
+    "#6d28d9",
+    "#8b5cf6",
+    "#c084fc"
+  ]
+}
