@@ -1,120 +1,88 @@
-<!-- 顶部 Obsidian 黑曜石紫动态波浪头图 -->
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0e0c15,48:2e1065,100:8b5cf6&height=205&section=header&text=Hi%2C%20I%27m%20%E5%AE%89%E6%AF%94&fontSize=44&fontColor=f3e8ff&fontAlignY=38&desc=Oct-Madeline%20%2F%2F%20Code%20%C2%B7%20Create%20%C2%B7%20Explore&descAlignY=62&descSize=16&animation=fadeIn" width="100%" alt="Header Banner" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0e0c15,48:2e1065,100:8b5cf6&height=200&section=header&text=Obsidian%20GitHub%20Profile%20Template&fontSize=34&fontColor=f3e8ff&fontAlignY=38&desc=Obsidian%20Purple%20%C2%B7%20Animated%20Pixel%20Pet%20%C2%B7%203D%20Contribution%20Graph&descAlignY=62&descSize=15&animation=fadeIn" width="100%" alt="Header" />
 </div>
 
-<!-- 动态打字机标语（Obsidian 紫） -->
 <div align="center">
-  <a href="https://github.com/Oct-Madeline">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&duration=3000&pause=1000&color=A855F7&center=true&vCenter=true&width=680&lines=%3E_+Welcome+to+Oct-Madeline's+Obsidian+Space+%E2%9C%A6;%3E_+Creative+Developer+%C2%B7+Web+%26+AI+Explorer;%3E_+Weaving+Ideas+into+Clean+%26+Useful+Code;%3E_+System+Online+%C2%B7+Always+Learning+%26+Shipping" alt="Typing SVG" />
-  </a>
-</div>
-
-<br/>
-
-<!-- 个人状态与统计徽章（Obsidian 黑曜石紫） -->
-<div align="center">
-  <img src="https://komarev.com/ghpvc/?username=Oct-Madeline&label=Views&color=7c3aed&style=for-the-badge" alt="Profile Views" />
-  <a href="https://github.com/Oct-Madeline?tab=followers">
-    <img src="https://img.shields.io/github/followers/Oct-Madeline?label=Followers&style=for-the-badge&color=7c3aed&labelColor=13111c&logo=github&logoColor=c084fc" alt="Followers" />
-  </a>
-  <a href="https://github.com/Oct-Madeline?tab=repositories">
-    <img src="https://img.shields.io/github/stars/Oct-Madeline?affiliations=OWNER&style=for-the-badge&color=7c3aed&labelColor=13111c&logo=github&logoColor=c084fc" alt="Stars" />
-  </a>
-  <img src="https://img.shields.io/badge/Location-China-7c3aed?style=for-the-badge&labelColor=13111c&logo=googlemaps&logoColor=c084fc" alt="Location" />
+  <img src="https://img.shields.io/badge/Theme-Obsidian_Purple-7c3aed?style=for-the-badge&labelColor=13111c" alt="Theme" />
+  <img src="https://img.shields.io/badge/Pet-Animated_SVG-a855f7?style=for-the-badge&labelColor=13111c" alt="Pet" />
+  <img src="https://img.shields.io/badge/Actions-Zero_Config-8b5cf6?style=for-the-badge&labelColor=13111c" alt="Actions" />
+  <img src="https://img.shields.io/badge/License-MIT-6d28d9?style=for-the-badge&labelColor=13111c" alt="License" />
 </div>
 
 <br/>
 
-<!-- 置顶黄金位：极其猫 Obsidian 黑曜石紫电子宠物养成卡片（每日自动更新） -->
+一套 **Obsidian 黑曜石紫** 风格的 GitHub 个人主页开箱即用模板，内置**像素星芒电子宠物养成卡片（极其猫）**与 **3D 立体动态贡献图**，全部通过 GitHub Actions 全自动更新。
+
+> 实景演示：[github.com/Oct-Madeline](https://github.com/Oct-Madeline)
+
+---
+
+## ✨ 实时效果预览 / Live Preview
+
+### 1. 像素星芒电子宠物卡片（`assets/gemini-pet.svg`）
+> 纯原生 CSS 动画 SVG（永不裂图）：呼吸、眨眼、摇尾巴、肉垫敲击、悬浮星芒 + **每 5 秒自动轮播 6 句台词** + **每 4 小时自动洗牌与同步等级/EXP/心情**。
+
 <div align="center">
-  <img src="./assets/gemini-pet.svg" alt="极其猫 赛博电子宠物" width="92%" />
+  <img src="./assets/gemini-pet.svg" alt="极其猫 电子宠物预览" width="90%" />
+</div>
+
+### 2. Obsidian 黑曜石紫 3D 立体动态贡献图（`profile-3d-contrib/`）
+> 由 GitHub Actions 每日自动生成，带 3D 生长动画、五维贡献雷达图与语言占比环。
+
+<div align="center">
+  <img src="./profile-3d-contrib/profile-obsidian-purple-animate.svg" alt="Obsidian Purple 3D Contribution Graph" width="92%" />
 </div>
 
 ---
 
-### 01 // About Me
+## 📁 模板结构 / Structure
 
-```ts
-const anbi = {
-  nickname: "安比 (Oct-Madeline)",
-  location: "China",
-  role: "Creative Developer & AI Enthusiast",
-  focus: ["Web Frontend", "AI Applications", "Creative Coding", "Mobile Dev"],
-  languages: ["JavaScript", "TypeScript", "Python", "HTML/CSS", "Kotlin"],
-  currentlyBuilding: "Playful interfaces, knowledge tools & creative apps.",
-  status: "ONLINE // Always exploring what's next ✦",
-};
+```text
+github_profile/
+├── README.md                                  # 模板说明文档（本页）
+├── templates/
+│   └── PROFILE_README.md                      # 个人主页 README 模板（含占位符）
+├── pet.config.json                            # 宠物配置文件（改名字、配色、32 句台词）
+├── scripts/
+│   └── generate_pet.py                        # 零依赖 Python 宠物 SVG 生成器
+├── assets/
+│   └── gemini-pet.svg                         # 自动生成的电子宠物 SVG
+├── profile-3d-contrib/
+│   └── profile-obsidian-purple-animate.svg    # 自动生成的 3D 贡献图
+└── .github/
+    ├── profile-3d-contrib-settings.json       # 3D 贡献图黑曜石紫配色配置
+    └── workflows/
+        ├── gemini-pet.yml                     # 每 4 小时自动洗牌台词 & 更新宠物
+        └── profile-3d-contrib.yml             # 每日自动更新 3D 立体贡献图
 ```
 
-- 热爱探索 **Web 前端交互、AI 应用开发、创意编程与移动端实验**
-- 喜欢深邃克制、富有灵感的数字作品与工具
-- 欢迎交流技术、灵感或任何有趣的开源想法
+---
+
+## 🚀 3 步快速复用 / Quick Start
+
+### Step 1 · 使用本模板创建同名仓库
+1. 点击本仓库右上角的 **`Use this template` → `Create a new repository`**。
+2. **Repository name** 填写为你自己的 **GitHub 用户名**（例如 `your-name`），Visibility 设为 **Public**。
+
+### Step 2 · 替换主页 README 与宠物配置
+1. 将 `templates/PROFILE_README.md` 的内容覆盖到仓库根目录的 `README.md`，把其中的 `YOUR_USERNAME` 和 `YOUR_NAME` 替换为你的 GitHub 用户名与昵称。
+2. 编辑根目录的 **`pet.config.json`**（无需修改 Python 代码）：
+   - `pet_name` / `os_title` / `companion_subtitle`：自定义宠物名称与称号
+   - `owner_nickname`：自定义宠物对你的称呼
+   - `theme`：修改黑曜石紫或其他任意配色色板
+   - `moods.*.dialogues`：自由增删 4 种心情下的二次元/个性轮播台词
+
+### Step 3 · 开启 GitHub Actions 写入权限
+1. 打开你的仓库 **Settings → Actions → General → Workflow permissions**，确认勾选 **Read and write permissions**。
+2. 打开 **Actions** 标签页，手动运行一次 `Generate Gemini Pet` 和 `GitHub Profile 3D Contrib`（之后均会自动定时运行）。
+3. 刷新 `https://github.com/<你的用户名>` 即可看到完整主页！
 
 ---
 
-### 02 // Tech Stack
-
-<div align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=html,css,js,ts,python,kotlin,nodejs,react,vite,tailwind,androidstudio,git,github,vscode&theme=dark&perline=7" alt="Tech Stack Icons" />
-  </a>
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="https://img.shields.io/badge/HTML5-13111c?style=flat-square&logo=html5&logoColor=c084fc" alt="HTML5" />
-  <img src="https://img.shields.io/badge/CSS3-13111c?style=flat-square&logo=css3&logoColor=c084fc" alt="CSS3" />
-  <img src="https://img.shields.io/badge/JavaScript-13111c?style=flat-square&logo=javascript&logoColor=c084fc" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/TypeScript-13111c?style=flat-square&logo=typescript&logoColor=c084fc" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Python-13111c?style=flat-square&logo=python&logoColor=c084fc" alt="Python" />
-  <img src="https://img.shields.io/badge/Kotlin-13111c?style=flat-square&logo=kotlin&logoColor=c084fc" alt="Kotlin" />
-  <img src="https://img.shields.io/badge/Node.js-13111c?style=flat-square&logo=nodedotjs&logoColor=c084fc" alt="Node.js" />
-  <img src="https://img.shields.io/badge/Vite-13111c?style=flat-square&logo=vite&logoColor=c084fc" alt="Vite" />
-  <img src="https://img.shields.io/badge/Git-13111c?style=flat-square&logo=git&logoColor=c084fc" alt="Git" />
-</div>
+## 🎨 自定义 3D 贡献图配色
+编辑 `.github/profile-3d-contrib-settings.json` 中的 `backgroundColor`、`radarColor` 与 `contribColors` 即可切换为任意色系（例如赛博青、极简黑白、樱花粉等）。
 
 ---
 
-### 03 // Analytics
-
-<div align="center">
-  <img height="175" src="https://github-readme-stats.vercel.app/api?username=Oct-Madeline&show_icons=true&bg_color=13111c&title_color=c084fc&icon_color=a855f7&text_color=d4d0e6&border_color=3b2f5c&include_all_commits=true&count_private=true" alt="GitHub Stats" />
-  <img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Oct-Madeline&layout=compact&bg_color=13111c&title_color=c084fc&text_color=d4d0e6&border_color=3b2f5c&langs_count=6" alt="Top Languages" />
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="https://streak-stats.demolab.com?user=Oct-Madeline&background=13111c&border=3b2f5c&stroke=3b2f5c&ring=a855f7&fire=c084fc&currStreakNum=f3e8ff&sideNums=f3e8ff&currStreakLabel=c084fc&sideLabels=a855f7&dates=8f88a8" alt="GitHub Streak" />
-</div>
-
----
-
-### 04 // GitHub Activity Graph
-
-<div align="center">
-  <img src="./profile-3d-contrib/profile-obsidian-purple-animate.svg" alt="GitHub 3D Contribution Graph" width="96%" />
-</div>
-
----
-
-### 05 // Quote & Connect
-
-<div align="center">
-  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Random Dev Quote" />
-</div>
-
-<br/>
-
-<div align="center">
-  <a href="https://github.com/Oct-Madeline">
-    <img src="https://img.shields.io/badge/GitHub-Oct--Madeline-13111c?style=for-the-badge&logo=github&logoColor=c084fc" alt="GitHub" />
-  </a>
-</div>
-
-<!-- 底部 Obsidian 黑曜石紫动态波浪收尾 -->
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:8b5cf6,52:2e1065,100:0e0c15&height=115&section=footer&text=Thanks%20for%20visiting%20%2F%2F%20Stay%20Curious%20%E2%9C%A6&fontSize=18&fontColor=f3e8ff&fontAlignY=68" width="100%" alt="Footer Banner" />
-</div>
+## 📄 License
+[MIT](./LICENSE) — 欢迎自由 Fork、定制与分享！
