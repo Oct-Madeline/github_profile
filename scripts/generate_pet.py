@@ -226,9 +226,15 @@ def render_svg(stats: dict[str, Any], pet: dict[str, Any], cfg: dict[str, Any]) 
       <stop offset="100%" stop-color="{t["accent"]}"/>
     </linearGradient>
     <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fde047"/>
-      <stop offset="45%" stop-color="#f0abfc"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="laserStarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="33%" stop-color="#818cf8"/>
+      <stop offset="67%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#f472b6"/>
     </linearGradient>
     <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect width="4" height="1" fill="{t["primary"]}" fill-opacity="0.045"/>
@@ -246,7 +252,8 @@ def render_svg(stats: dict[str, Any], pet: dict[str, Any], cfg: dict[str, Any]) 
       .cat-bob {{ animation: bob 2.6s ease-in-out infinite; transform-origin: 121px 145px; }}
       .ahoge-sway {{ animation: ahoge 2.0s ease-in-out infinite; transform-origin: 121px 86px; }}
       .tail-wag {{ animation: wag 1.6s ease-in-out infinite; transform-origin: 162px 158px; }}
-      .clip-shine {{ animation: clipPulse 2.4s ease-in-out infinite; transform-origin: 151px 94px; }}
+      .ear-clip {{ animation: clipPulse 2.4s ease-in-out infinite; transform-origin: 148px 87px; }}
+      .collar-star {{ animation: clipPulse 2.4s ease-in-out 0.6s infinite; transform-origin: 121px 143px; }}
       .eyes-open {{ animation: blinkOpen 4.2s infinite; }}
       .eyes-closed {{ animation: blinkClosed 4.2s infinite; }}
       .star-float {{ animation: starFloat 2.8s ease-in-out infinite; transform-origin: 121px 58px; }}
@@ -310,12 +317,15 @@ def render_svg(stats: dict[str, Any], pet: dict[str, Any], cfg: dict[str, Any]) 
     <g>
       {body_rects}
     </g>
-    <g class="clip-shine" filter="url(#glow)">
-      <rect x="{ox + 14 * px}" y="{oy + 3 * px}" width="{px}" height="{px}" fill="#fbbf24"/>
-      <rect x="{ox + 13 * px}" y="{oy + 4 * px}" width="{px}" height="{px}" fill="#fbbf24"/>
-      <rect x="{ox + 15 * px}" y="{oy + 4 * px}" width="{px}" height="{px}" fill="#fbbf24"/>
-      <rect x="{ox + 14 * px}" y="{oy + 5 * px}" width="{px}" height="{px}" fill="#fbbf24"/>
-      <rect x="{ox + 14 * px}" y="{oy + 4 * px}" width="{px}" height="{px}" fill="#f0abfc"/>
+    <!-- Gold-rimmed Iridescent Gemini Four-Point Star Hairclip on Right Ear -->
+    <g class="ear-clip" filter="url(#glow)">
+      <path d="M148 77 C149.4 84.5 150.5 85.6 158 87 C150.5 88.4 149.4 89.5 148 97 C146.6 89.5 145.5 88.4 138 87 C145.5 85.6 146.6 84.5 148 77 Z" fill="url(#laserStarGrad)" stroke="#fbbf24" stroke-width="1.3" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Gold-rimmed Iridescent Gemini Four-Point Star Charm on Collar -->
+    <g class="collar-star" filter="url(#glow)">
+      <path d="M121 131 C122.7 139.8 124.2 141.3 133 143 C124.2 144.7 122.7 146.2 121 155 C119.3 146.2 117.8 144.7 109 143 C117.8 141.3 119.3 139.8 121 131 Z" fill="url(#laserStarGrad)" stroke="#fbbf24" stroke-width="1.4" stroke-linejoin="round"/>
+      <circle cx="121" cy="143" r="1.6" fill="#ffffff" fill-opacity="0.9"/>
     </g>
     <g class="eyes-open">
       <rect x="{re_x}" y="{re_y}" width="{px * 2}" height="{px * 2}" fill="#f43f5e"/>
