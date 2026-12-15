@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate an animated Obsidian-Purple Pixel Pet SVG from pet.config.json."""
+"""Generate an animated Obsidian-Purple Pixel 极其猫 (Gemini-Neko-Ultra) SVG."""
 
 from __future__ import annotations
 
@@ -18,6 +18,59 @@ OUTPUT_PATH = ROOT_DIR / "assets" / "gemini-pet.svg"
 USERNAME = os.environ.get("GITHUB_USERNAME", "Oct-Madeline")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
+NEKO_BODY_GRID: list[str] = [
+    "........................",
+    "........................",
+    ".....HH..........HH.....",
+    "....HPHH...HH...HHPH....",
+    "....HPPHHHHHHHHHHPPH....",
+    "...HHHHHHHHHHHHHHHHh....",
+    "...HhhHHHhhhhHHHhHhh....",
+    "...HhHSSSSSSSSSSShHh....",
+    "...HhSSSSSSSSSSSSShh....",
+    "...hhSSSSSSSSSSSSShh....",
+    "...hhSbSSSSmmSSSbShh....",
+    "...hphSSSSSSSSSSShpp....",
+    "...hphWWNNGGGNNWWphp....",
+    "...ppWWNNnWWWnNNWWpp....",
+    "...ppWNNMMMMMMMNNWpp....",
+    "...p..NNMMGCGMMNN..p....",
+    "......NNGNNNNNGNN.......",
+    ".....NNnNNNNNNNnNN......",
+    "....WWNNWWWWWWWNNWW.....",
+    "....WWWWWWWGWWWWWWW.....",
+    ".......SS.....SS........",
+    ".......WW.....WW........",
+    ".......WW.....WW........",
+    "......GNN.....NNG.......",
+]
+
+PALETTE: dict[str, str] = {
+    "H": "#4f46e5",
+    "h": "#7c3aed",
+    "p": "#d946ef",
+    "P": "#f472b6",
+    "G": "#fbbf24",
+    "C": "#f0abfc",
+    "S": "#fff1e6",
+    "b": "#fda4af",
+    "m": "#fb7185",
+    "W": "#f8fafc",
+    "N": "#1e1b4b",
+    "n": "#312e81",
+    "M": "#c026d3",
+}
+
+
+def build_pixel_rects(grid: list[str], ox: int, oy: int, px: int) -> str:
+    rects: list[str] = []
+    for r, row in enumerate(grid):
+        for c, ch in enumerate(row):
+            color = PALETTE.get(ch)
+            if color:
+                rects.append(f'<rect x="{ox + c * px}" y="{oy + r * px}" width="{px}" height="{px}" fill="{color}"/>')
+    return "\n      ".join(rects)
+
 
 def load_config() -> dict[str, Any]:
     with CONFIG_PATH.open("r", encoding="utf-8") as f:
@@ -26,10 +79,10 @@ def load_config() -> dict[str, Any]:
 
 def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
     stats: dict[str, Any] = {
-        "total_contributions": 21,
-        "week_contributions": 19,
+        "total_contributions": 23,
+        "week_contributions": 21,
         "streak_days": 1,
-        "public_repos": 6,
+        "public_repos": 7,
         "followers": 1,
     }
     if token:
@@ -160,7 +213,12 @@ def render_svg(stats: dict[str, Any], pet: dict[str, Any], cfg: dict[str, Any]) 
         f'<tspan class="mono cursor-blink" fill="{t["primary"]}"> _</tspan></text>'
         for idx, line in enumerate(pet["dialogues"])
     )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="760" height="228" viewBox="0 0 760 228" role="img" aria-label="{cfg["pet_name"]} 电子宠物">
+    ox, oy, px = 61, 62, 5
+    body_rects = build_pixel_rects(NEKO_BODY_GRID, ox, oy, px)
+    re_x, re_y = ox + 7 * px, oy + 8 * px
+    le_x, le_y = ox + 15 * px, oy + 8 * px
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="760" height="228" viewBox="0 0 760 228" role="img" aria-label="{cfg["pet_name"]} 星芒猫耳像素小猫">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{t["bg_start"]}"/>
@@ -173,9 +231,9 @@ def render_svg(stats: dict[str, Any], pet: dict[str, Any], cfg: dict[str, Any]) 
       <stop offset="100%" stop-color="{t["accent"]}"/>
     </linearGradient>
     <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{t["text_main"]}"/>
-      <stop offset="50%" stop-color="{t["accent"]}"/>
-      <stop offset="100%" stop-color="{t["primary"]}"/>
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="45%" stop-color="#f0abfc"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
     </linearGradient>
     <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect width="4" height="1" fill="{t["primary"]}" fill-opacity="0.045"/>
@@ -184,18 +242,19 @@ def render_svg(stats: dict[str, Any], pet: dict[str, Any], cfg: dict[str, Any]) 
       <rect x="6" y="132" width="486" height="28" rx="6"/>
     </clipPath>
     <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feGaussianBlur stdDeviation="2.6" result="blur"/>
       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <style>
       .mono {{ font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
       .cn {{ font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif; }}
-      .cat-bob {{ animation: bob 2.6s ease-in-out infinite; transform-origin: 120px 140px; }}
-      .tail-wag {{ animation: wag 1.8s ease-in-out infinite; transform-origin: 162px 158px; }}
-      .paw-tap {{ animation: tap 0.9s steps(2, end) infinite; }}
+      .neko-bob {{ animation: bob 2.6s ease-in-out infinite; transform-origin: 121px 145px; }}
+      .ahoge-sway {{ animation: ahoge 2.0s ease-in-out infinite; transform-origin: 118px 72px; }}
+      .tail-wag {{ animation: wag 1.7s ease-in-out infinite; transform-origin: 152px 154px; }}
+      .clip-shine {{ animation: clipPulse 2.4s ease-in-out infinite; transform-origin: 149px 92px; }}
       .eyes-open {{ animation: blinkOpen 4.2s infinite; }}
       .eyes-closed {{ animation: blinkClosed 4.2s infinite; }}
-      .star-float {{ animation: starFloat 2.8s ease-in-out infinite; transform-origin: 120px 58px; }}
+      .star-float {{ animation: starFloat 2.8s ease-in-out infinite; transform-origin: 121px 58px; }}
       .spark-1 {{ animation: twinkle 2.2s ease-in-out infinite; }}
       .spark-2 {{ animation: twinkle 2.8s ease-in-out 0.7s infinite; }}
       .spark-3 {{ animation: twinkle 2.4s ease-in-out 1.3s infinite; }}
@@ -210,12 +269,13 @@ def render_svg(stats: dict[str, Any], pet: dict[str, Any], cfg: dict[str, Any]) 
         {fade_out}% {{ opacity: 0; transform: translateY(-5px); }}
         100% {{ opacity: 0; transform: translateY(5px); }}
       }}
-      @keyframes bob {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-4px); }} }}
-      @keyframes wag {{ 0%, 100% {{ transform: rotate(0deg); }} 50% {{ transform: rotate(10deg); }} }}
-      @keyframes tap {{ 0% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-3px); }} }}
+      @keyframes bob {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-3px); }} }}
+      @keyframes ahoge {{ 0%, 100% {{ transform: rotate(-6deg); }} 50% {{ transform: rotate(9deg); }} }}
+      @keyframes wag {{ 0%, 100% {{ transform: rotate(-5deg); }} 50% {{ transform: rotate(12deg); }} }}
+      @keyframes clipPulse {{ 0%, 100% {{ transform: scale(1); opacity: 0.92; }} 50% {{ transform: scale(1.12); opacity: 1; }} }}
       @keyframes blinkOpen {{ 0%, 91%, 100% {{ opacity: 1; }} 94%, 97% {{ opacity: 0; }} }}
       @keyframes blinkClosed {{ 0%, 91%, 100% {{ opacity: 0; }} 94%, 97% {{ opacity: 1; }} }}
-      @keyframes starFloat {{ 0%, 100% {{ transform: translateY(0px) scale(1); }} 50% {{ transform: translateY(-5px) scale(1.08); }} }}
+      @keyframes starFloat {{ 0%, 100% {{ transform: translateY(0px) scale(1); }} 50% {{ transform: translateY(-4px) scale(1.08); }} }}
       @keyframes twinkle {{ 0%, 100% {{ opacity: 0.25; }} 50% {{ opacity: 1; }} }}
       @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
       @keyframes cursor {{ 0% {{ opacity: 1; }} 50% {{ opacity: 0; }} }}
@@ -225,55 +285,57 @@ def render_svg(stats: dict[str, Any], pet: dict[str, Any], cfg: dict[str, Any]) 
   <rect x="2" y="2" width="756" height="224" rx="14" fill="url(#scanlines)"/>
   <path d="M 2 16 Q 2 2 16 2 L 744 2 Q 758 2 758 16 L 758 34 L 2 34 Z" fill="{t["topbar_bg"]}" fill-opacity="0.92"/>
   <line x1="2" y1="34" x2="758" y2="34" stroke="{t["border"]}" stroke-width="1"/>
-  <circle cx="22" cy="18" r="4.5" fill="{t["accent"]}" class="pulse-dot"/>
-  <circle cx="38" cy="18" r="4.5" fill="{t["primary"]}" fill-opacity="0.75"/>
-  <circle cx="54" cy="18" r="4.5" fill="{t["border"]}"/>
+  <circle cx="22" cy="18" r="4.5" fill="#f43f5e" class="pulse-dot"/>
+  <circle cx="38" cy="18" r="4.5" fill="#fbbf24" class="pulse-dot"/>
+  <circle cx="54" cy="18" r="4.5" fill="{t["accent"]}"/>
   <text x="72" y="22" class="cn" font-size="12" font-weight="600" fill="{t["accent"]}" letter-spacing="0.6">{cfg["os_title"]}</text>
   <text x="740" y="22" text-anchor="end" class="mono" font-size="10.5" fill="{t["text_dim"]}">SYNCED {now_str}</text>
   <rect x="18" y="48" width="206" height="162" rx="10" fill="{t["panel_bg"]}" stroke="{t["border"]}" stroke-width="1"/>
-  <ellipse cx="121" cy="184" rx="60" ry="10" fill="{t["primary"]}" fill-opacity="0.18"/>
-  <ellipse cx="121" cy="184" rx="38" ry="5" fill="{t["accent"]}" fill-opacity="0.24"/>
-  <rect x="38" y="72" width="5" height="5" fill="{t["accent"]}" class="spark-1"/>
-  <rect x="196" y="84" width="5" height="5" fill="{t["highlight"]}" class="spark-2"/>
-  <rect x="46" y="156" width="4" height="4" fill="{t["primary"]}" class="spark-3"/>
-  <rect x="188" y="150" width="4" height="4" fill="{t["accent"]}" class="spark-1"/>
+  <ellipse cx="121" cy="184" rx="58" ry="9" fill="{t["primary"]}" fill-opacity="0.20"/>
+  <ellipse cx="121" cy="184" rx="34" ry="4.5" fill="#d946ef" fill-opacity="0.24"/>
+  <rect x="34" y="72" width="4" height="4" fill="#fbbf24" class="spark-1"/>
+  <rect x="200" y="80" width="4" height="4" fill="#f472b6" class="spark-2"/>
+  <rect x="40" y="156" width="4" height="4" fill="#38bdf8" class="spark-3"/>
+  <rect x="196" y="154" width="4" height="4" fill="{t["accent"]}" class="spark-1"/>
   <g class="star-float" filter="url(#glow)">
-    <path d="M121 53 C122.2 61.5 123.5 62.8 132 64 C123.5 65.2 122.2 66.5 121 75 C119.8 66.5 118.5 65.2 110 64 C118.5 62.8 119.8 61.5 121 53 Z" fill="url(#starGrad)"/>
+    <path d="M121 51 C122 57.5 123 58.5 129.5 59.5 C123 60.5 122 61.5 121 68 C120 61.5 119 60.5 112.5 59.5 C119 58.5 120 57.5 121 51 Z" fill="url(#starGrad)"/>
   </g>
-  <g class="cat-bob">
+  <g class="neko-bob">
     <g class="tail-wag">
-      <rect x="153" y="150" width="16" height="8" fill="#241e38"/>
-      <rect x="161" y="134" width="8" height="16" fill="#241e38"/>
-      <rect x="161" y="134" width="8" height="8" fill="{t["primary"]}"/>
+      <rect x="151" y="150" width="15" height="6" fill="#4f46e5"/>
+      <rect x="161" y="144" width="12" height="7" fill="#7c3aed"/>
+      <rect x="167" y="135" width="9" height="11" fill="#a855f7"/>
+      <rect x="169" y="128" width="8" height="8" fill="#e879f9"/>
+      <rect x="172" y="125" width="5" height="5" fill="#f472b6"/>
     </g>
-    <rect x="81" y="86" width="16" height="16" fill="#241e38"/>
-    <rect x="145" y="86" width="16" height="16" fill="#241e38"/>
-    <rect x="89" y="94" width="8" height="8" fill="{t["primary"]}"/>
-    <rect x="145" y="94" width="8" height="8" fill="{t["primary"]}"/>
-    <rect x="89" y="94" width="64" height="8" fill="#241e38"/>
-    <rect x="81" y="102" width="80" height="40" fill="#241e38"/>
-    <rect x="117" y="104" width="8" height="6" fill="{t["highlight"]}"/>
-    <rect x="89" y="142" width="64" height="32" fill="#241e38"/>
-    <rect x="105" y="150" width="32" height="24" fill="{t["text_main"]}"/>
-    <rect x="85" y="142" width="72" height="8" fill="{t["deep"]}"/>
-    <rect x="117" y="146" width="8" height="10" fill="{t["accent"]}"/>
-    <rect x="89" y="170" width="16" height="10" fill="{t["text_main"]}" class="paw-tap"/>
-    <rect x="137" y="170" width="16" height="10" fill="{t["text_main"]}"/>
-    <rect x="87" y="128" width="8" height="5" fill="{t["deep"]}" fill-opacity="0.85"/>
-    <rect x="147" y="128" width="8" height="5" fill="{t["deep"]}" fill-opacity="0.85"/>
+    <g class="ahoge-sway">
+      <rect x="{ox + 11 * px}" y="{oy + 1 * px}" width="{px}" height="{px}" fill="#7c3aed"/>
+      <rect x="{ox + 12 * px}" y="{oy + 0 * px}" width="{px}" height="{px}" fill="#a855f7"/>
+    </g>
+    <g>
+      {body_rects}
+    </g>
+    <g class="clip-shine" filter="url(#glow)">
+      <rect x="{ox + 16 * px}" y="{oy + 5 * px}" width="{px}" height="{px}" fill="#fbbf24"/>
+      <rect x="{ox + 15 * px}" y="{oy + 6 * px}" width="{px}" height="{px}" fill="#fbbf24"/>
+      <rect x="{ox + 17 * px}" y="{oy + 6 * px}" width="{px}" height="{px}" fill="#fbbf24"/>
+      <rect x="{ox + 16 * px}" y="{oy + 7 * px}" width="{px}" height="{px}" fill="#fbbf24"/>
+      <rect x="{ox + 16 * px}" y="{oy + 6 * px}" width="{px}" height="{px}" fill="#f0abfc"/>
+    </g>
     <g class="eyes-open">
-      <rect x="97" y="114" width="14" height="14" fill="{t["text_main"]}"/>
-      <rect x="131" y="114" width="14" height="14" fill="{t["text_main"]}"/>
-      <rect x="101" y="118" width="8" height="8" fill="{t["primary"]}"/>
-      <rect x="135" y="118" width="8" height="8" fill="{t["primary"]}"/>
-      <rect x="101" y="118" width="3" height="3" fill="#ffffff"/>
-      <rect x="135" y="118" width="3" height="3" fill="#ffffff"/>
+      <rect x="{re_x}" y="{re_y}" width="{px * 2}" height="{px * 2}" fill="#f43f5e"/>
+      <rect x="{re_x}" y="{re_y + px}" width="{px * 2}" height="{px}" fill="#be123c"/>
+      <rect x="{re_x + 1}" y="{re_y + 1}" width="3" height="3" fill="#ffffff"/>
+      <rect x="{re_x + px + 1}" y="{re_y + px + 1}" width="2" height="2" fill="#fda4af"/>
+      <rect x="{le_x}" y="{le_y}" width="{px * 2}" height="{px * 2}" fill="#facc15"/>
+      <rect x="{le_x}" y="{le_y + px}" width="{px * 2}" height="{px}" fill="#d97706"/>
+      <rect x="{le_x + 1}" y="{le_y + 1}" width="3" height="3" fill="#ffffff"/>
+      <rect x="{le_x + px + 1}" y="{le_y + px + 1}" width="2" height="2" fill="#fef08a"/>
     </g>
     <g class="eyes-closed">
-      <rect x="97" y="121" width="14" height="4" fill="{t["accent"]}"/>
-      <rect x="131" y="121" width="14" height="4" fill="{t["accent"]}"/>
+      <rect x="{re_x}" y="{re_y + px}" width="{px * 2}" height="3" fill="#f43f5e"/>
+      <rect x="{le_x}" y="{le_y + px}" width="{px * 2}" height="3" fill="#fbbf24"/>
     </g>
-    <rect x="119" y="128" width="4" height="4" fill="{t["accent"]}"/>
   </g>
   <text x="121" y="201" text-anchor="middle" class="cn" font-size="11.5" font-weight="600" fill="#d4d0e6">{cfg["pet_name"]} · #{USERNAME}</text>
   <g transform="translate(242, 48)">
