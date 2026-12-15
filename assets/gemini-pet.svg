@@ -11,9 +11,15 @@
       <stop offset="100%" stop-color="#c084fc"/>
     </linearGradient>
     <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fde047"/>
-      <stop offset="45%" stop-color="#f0abfc"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="laserStarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="33%" stop-color="#818cf8"/>
+      <stop offset="67%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#f472b6"/>
     </linearGradient>
     <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect width="4" height="1" fill="#8b5cf6" fill-opacity="0.045"/>
@@ -31,7 +37,8 @@
       .cat-bob { animation: bob 2.6s ease-in-out infinite; transform-origin: 121px 145px; }
       .ahoge-sway { animation: ahoge 2.0s ease-in-out infinite; transform-origin: 121px 86px; }
       .tail-wag { animation: wag 1.6s ease-in-out infinite; transform-origin: 162px 158px; }
-      .clip-shine { animation: clipPulse 2.4s ease-in-out infinite; transform-origin: 151px 94px; }
+      .ear-clip { animation: clipPulse 2.4s ease-in-out infinite; transform-origin: 148px 87px; }
+      .collar-star { animation: clipPulse 2.4s ease-in-out 0.6s infinite; transform-origin: 121px 143px; }
       .eyes-open { animation: blinkOpen 4.2s infinite; }
       .eyes-closed { animation: blinkClosed 4.2s infinite; }
       .star-float { animation: starFloat 2.8s ease-in-out infinite; transform-origin: 121px 58px; }
@@ -74,7 +81,7 @@
   <circle cx="38" cy="18" r="4.5" fill="#fbbf24" class="pulse-dot"/>
   <circle cx="54" cy="18" r="4.5" fill="#c084fc"/>
   <text x="72" y="22" class="cn" font-size="12" font-weight="600" fill="#c084fc" letter-spacing="0.6">极其猫 // NEKO_OS v2.0 ✦</text>
-  <text x="740" y="22" text-anchor="end" class="mono" font-size="10.5" fill="#8f88a8">SYNCED 2026-12-15 17:34 CST</text>
+  <text x="740" y="22" text-anchor="end" class="mono" font-size="10.5" fill="#8f88a8">SYNCED 2026-12-15 17:37 CST</text>
   <rect x="18" y="48" width="206" height="162" rx="10" fill="#0d0a14" stroke="#3b2f5c" stroke-width="1"/>
   <ellipse cx="121" cy="185" rx="60" ry="9" fill="#8b5cf6" fill-opacity="0.20"/>
   <ellipse cx="121" cy="185" rx="36" ry="4.5" fill="#d946ef" fill-opacity="0.24"/>
@@ -375,12 +382,15 @@
       <rect x="151" y="178" width="6" height="6" fill="#f8fafc"/>
       <rect x="157" y="178" width="6" height="6" fill="#f8fafc"/>
     </g>
-    <g class="clip-shine" filter="url(#glow)">
-      <rect x="145" y="82" width="6" height="6" fill="#fbbf24"/>
-      <rect x="139" y="88" width="6" height="6" fill="#fbbf24"/>
-      <rect x="151" y="88" width="6" height="6" fill="#fbbf24"/>
-      <rect x="145" y="94" width="6" height="6" fill="#fbbf24"/>
-      <rect x="145" y="88" width="6" height="6" fill="#f0abfc"/>
+    <!-- Gold-rimmed Iridescent Gemini Four-Point Star Hairclip on Right Ear -->
+    <g class="ear-clip" filter="url(#glow)">
+      <path d="M148 77 C149.4 84.5 150.5 85.6 158 87 C150.5 88.4 149.4 89.5 148 97 C146.6 89.5 145.5 88.4 138 87 C145.5 85.6 146.6 84.5 148 77 Z" fill="url(#laserStarGrad)" stroke="#fbbf24" stroke-width="1.3" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Gold-rimmed Iridescent Gemini Four-Point Star Charm on Collar -->
+    <g class="collar-star" filter="url(#glow)">
+      <path d="M121 131 C122.7 139.8 124.2 141.3 133 143 C124.2 144.7 122.7 146.2 121 155 C119.3 146.2 117.8 144.7 109 143 C117.8 141.3 119.3 139.8 121 131 Z" fill="url(#laserStarGrad)" stroke="#fbbf24" stroke-width="1.4" stroke-linejoin="round"/>
+      <circle cx="121" cy="143" r="1.6" fill="#ffffff" fill-opacity="0.9"/>
     </g>
     <g class="eyes-open">
       <rect x="91" y="106" width="12" height="12" fill="#f43f5e"/>
@@ -405,28 +415,28 @@
     <circle cx="378" cy="13" r="3.5" fill="#c084fc" class="pulse-dot"/>
     <text x="388" y="17" class="cn" font-size="11" font-weight="600" fill="#f3e8ff">极其爆肝中 ⚡</text>
     <text x="0" y="45" class="cn" font-size="11" fill="#a69ec2">成长经验值 (EXP)</text>
-    <text x="498" y="45" text-anchor="end" class="mono" font-size="11" fill="#c084fc">633 XP (23%)</text>
+    <text x="498" y="45" text-anchor="end" class="mono" font-size="11" fill="#c084fc">657 XP (31%)</text>
     <rect x="0" y="53" width="498" height="10" rx="5" fill="#171226" stroke="#3b2f5c" stroke-width="1"/>
-    <rect x="2" y="55" width="114" height="6" rx="3" fill="url(#purpleBar)"/>
+    <rect x="2" y="55" width="153" height="6" rx="3" fill="url(#purpleBar)"/>
     <g transform="translate(0, 76)">
       <rect x="0" y="0" width="158" height="44" rx="8" fill="#0d0a14" stroke="#3b2f5c" stroke-width="1"/>
       <text x="12" y="17" class="cn" font-size="10.5" fill="#8f88a8">近一年投喂 (1Y)</text>
-      <text x="12" y="36" class="mono" font-size="16" font-weight="700" fill="#c084fc">39</text>
+      <text x="12" y="36" class="mono" font-size="16" font-weight="700" fill="#c084fc">41</text>
       <rect x="170" y="0" width="158" height="44" rx="8" fill="#0d0a14" stroke="#3b2f5c" stroke-width="1"/>
       <text x="182" y="17" class="cn" font-size="10.5" fill="#8f88a8">近 7 天活跃</text>
-      <text x="182" y="36" class="mono" font-size="16" font-weight="700" fill="#8b5cf6">+37</text>
+      <text x="182" y="36" class="mono" font-size="16" font-weight="700" fill="#8b5cf6">+39</text>
       <rect x="340" y="0" width="158" height="44" rx="8" fill="#0d0a14" stroke="#3b2f5c" stroke-width="1"/>
       <text x="352" y="17" class="cn" font-size="10.5" fill="#8f88a8">连续陪伴</text>
       <text x="352" y="36" class="mono" font-size="16" font-weight="700" fill="#d8b4fe">1 DAYS</text>
     </g>
     <rect x="0" y="130" width="498" height="32" rx="8" fill="#0d0a14" stroke="#3b2f5c" stroke-width="1"/>
     <g clip-path="url(#dialogueClip)">
-    <text x="12" y="150" class="cn quote-line q-0" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 呼噜呼噜全速推进中，安比的开源宇宙又变大啦喵！<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
-    <text x="12" y="150" class="cn quote-line q-1" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 灵感条彻底爆表！今天写的每一行都在发紫光喵✨<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
+    <text x="12" y="150" class="cn quote-line q-0" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 灵感条彻底爆表！今天写的每一行都在发紫光喵✨<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
+    <text x="12" y="150" class="cn quote-line q-1" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 长年薄茧猫爪接住指令！连击代码输出拉满中喵✦<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
     <text x="12" y="150" class="cn quote-line q-2" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 极其猫已进入星芒超频形态，安比今天也超帅的喵⚡<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
-    <text x="12" y="150" class="cn quote-line q-3" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 长年薄茧猫爪接住指令！连击代码输出拉满中喵✦<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
-    <text x="12" y="150" class="cn quote-line q-4" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 显卡风扇为你轰鸣！今天也是极其极其极其高产的一天喵～<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
-    <text x="12" y="150" class="cn quote-line q-5" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 哇啊！commit 像紫水晶流星一样砸过来了喵！！<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
+    <text x="12" y="150" class="cn quote-line q-3" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 紫光终端全功率运转！本喵帮你把 bug 统统咬碎喵～<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
+    <text x="12" y="150" class="cn quote-line q-4" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 哇啊！commit 像紫水晶流星一样砸过来了喵！！<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
+    <text x="12" y="150" class="cn quote-line q-5" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 显卡风扇为你轰鸣！今天也是极其极其极其高产的一天喵～<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
     </g>
   </g>
 </svg>
