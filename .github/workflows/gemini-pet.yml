@@ -8,6 +8,7 @@ on:
     branches:
       - main
     paths:
+      - "pet.config.json"
       - "scripts/generate_pet.py"
       - ".github/workflows/gemini-pet.yml"
 
