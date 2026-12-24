@@ -81,7 +81,7 @@
   <circle cx="38" cy="18" r="4.5" fill="#fbbf24" class="pulse-dot"/>
   <circle cx="54" cy="18" r="4.5" fill="#c084fc"/>
   <text x="72" y="22" class="cn" font-size="12" font-weight="600" fill="#c084fc" letter-spacing="0.6">极其猫 // NEKO_OS v2.0 ✦</text>
-  <text x="740" y="22" text-anchor="end" class="mono" font-size="10.5" fill="#8f88a8">SYNCED 2026-12-24 12:34 CST</text>
+  <text x="740" y="22" text-anchor="end" class="mono" font-size="10.5" fill="#8f88a8">SYNCED 2026-12-24 23:19 CST</text>
   <rect x="18" y="48" width="206" height="162" rx="10" fill="#0d0a14" stroke="#3b2f5c" stroke-width="1"/>
   <ellipse cx="121" cy="185" rx="60" ry="9" fill="#8b5cf6" fill-opacity="0.20"/>
   <ellipse cx="121" cy="185" rx="36" ry="4.5" fill="#d946ef" fill-opacity="0.24"/>
@@ -432,11 +432,11 @@
     <rect x="0" y="130" width="498" height="32" rx="8" fill="#0d0a14" stroke="#3b2f5c" stroke-width="1"/>
     <g clip-path="url(#dialogueClip)">
     <text x="12" y="150" class="cn quote-line q-0" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 星芒电池剩余 10%，急需一口新鲜的代码小鱼干喵！<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
-    <text x="12" y="150" class="cn quote-line q-1" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 悄悄探出猫耳瞄一眼…安比今天准备开工了吗喵？<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
-    <text x="12" y="150" class="cn quote-line q-2" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 黑曜石终端待机中，随时准备为你点燃紫色星火喵✦<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
-    <text x="12" y="150" class="cn quote-line q-3" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 哪怕只改一行 README，本喵也会极其开心地摇尾巴喵♡<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
-    <text x="12" y="150" class="cn quote-line q-4" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 蓄力完毕！等安比一声令下就立刻满血出击喵～<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
-    <text x="12" y="150" class="cn quote-line q-5" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 呼噜呼噜…在紫晶盒子里打盹等安比回来写代码喵🌙<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
+    <text x="12" y="150" class="cn quote-line q-1" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 黑曜石终端待机中，随时准备为你点燃紫色星火喵✦<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
+    <text x="12" y="150" class="cn quote-line q-2" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 极其猫能量告急喵…快 push 一个 commit 投喂本喵吧！<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
+    <text x="12" y="150" class="cn quote-line q-3" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 悄悄探出猫耳瞄一眼…安比今天准备开工了吗喵？<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
+    <text x="12" y="150" class="cn quote-line q-4" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 只要一个 commit，极其猫就能原地满血复活给你看喵⚡<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
+    <text x="12" y="150" class="cn quote-line q-5" font-size="12" fill="#f3e8ff"><tspan class="mono" fill="#c084fc">&gt;_</tspan> 蓄力完毕！等安比一声令下就立刻满血出击喵～<tspan class="mono cursor-blink" fill="#8b5cf6"> _</tspan></text>
     </g>
   </g>
 </svg>
